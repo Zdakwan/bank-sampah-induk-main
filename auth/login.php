@@ -6,6 +6,7 @@ require_once dirname(__DIR__) . '/core/Auth.php';
 require_once dirname(__DIR__) . '/core/Helper.php';
 require_once dirname(__DIR__) . '/core/CSRF.php';
 require_once dirname(__DIR__) . '/core/Response.php';
+require_once dirname(__DIR__) . '/core/Cookie.php';
 
 // Jika sudah login, langsung ke dashboard
 if (Auth::isLoggedIn()) {
@@ -179,7 +180,14 @@ header('Content-Type: text/html; charset=UTF-8');
                     <button type="button" class="btn-show-pass" onclick="togglePassword()" title="Tampilkan password">👁</button>
                 </div>
             </div>
-
+            
+            <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; margin-bottom: 1.5rem;">
+                <input type="checkbox" id="remember" name="remember" value="1" style="cursor: pointer; width: 16px; height: 16px;">
+                <label for="remember" style="font-size: 14px; color: var(--color-text-muted); cursor: pointer; margin-bottom: 0;">
+                    Ingat Saya selama 30 Hari
+                </label>
+            </div>
+          
             <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:.65rem;">
                 Masuk ke Panel Admin
             </button>
